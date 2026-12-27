@@ -23,7 +23,6 @@ for dir in data/logs/{pre-commit,post-commit,cav14}/aa data/results; do
    echo "$dir"; find "$dir" -type f -newer /tmp/started | wc -l
    test -z "$(find "$dir" -type f ! -newer /tmp/started)"
 done
-cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events
 ' | tee "$dest/console.log"
 for folder in pre-commit post-commit cav14; do
     mkdir -p "$dest/$folder"

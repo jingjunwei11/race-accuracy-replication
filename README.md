@@ -1,12 +1,12 @@
 # 静态数据竞争检测复现实验
 
-在三篇论文各自公开的测试集上运行四种分析方法。每个程序的标签与工具输出分开保存。论文原表的比较、三值验证、告警分类和无标签资源实验分别汇总。各自的输入分布不同，请在同一测试集内解释数字。
+在三篇论文各自公开的测试集上运行四种分析方法。每个程序的标签与工具输出分开保存。分别核对原文计数、三值验证结论、告警分类和策略分歧。各自的输入分布不同，请在同一测试集内解释数字。
 
 |研究与源码|实测范围|全量正确数与准确率|
 |---|---|---|
 |[Liew 等，OOPSLA 2024](https://doi.org/10.1145/3689797) · [Faial](https://gitlab.com/umb-svl/faial/)|全部 6 对真实修复，另跑 CAV'14 的 226 项和 2,770 条分类观测|告警 11/12，91.67%。双版本均正确 5/6|
 |[Dacík 与 Vojnar，TACAS 2025](https://doi.org/10.1007/978-3-031-90660-2_20) · [RacerF](https://github.com/TDacik/RacerF/tree/svcomp25)|NoDataRace-Main 1,029 项，分别执行下近似、上近似、组合|下近似 778/1,029，75.61%。上近似 766/1,029，74.44%。原组合 772/1,029，75.02%|
-|[Bund 等，APLAS 2026](https://doi.org/10.1007/978-981-92-8387-3_4) · [Goblint](https://github.com/goblint/analyzer/tree/svcomp27)|早期公开版 90 项同步测试，12 项双格式核对，9 个 Coreutils 程序各跑 4 个配置|竞争告警 63/63，100%。正式验证 27/63，42.86%。另列可达性 16/27，59.26%|
+|[Bund 等，APLAS 2026](https://doi.org/10.1007/978-981-92-8387-3_4) · [Goblint](https://github.com/goblint/analyzer/tree/svcomp27)|早期公开版 90 项同步测试，12 项双格式核对|竞争告警 63/63，100%。正式验证 27/63，42.86%。另列可达性 16/27，59.26%|
 
 以上比例由本次日志计算。分母包含未决。对已有明确判定的传统二分类准确率见 [summary.csv](results/summary.csv) 中的 `decided_accuracy`。Goblint 的 36 条正例诊断都有相应的内存位置警告，形式验证均为 UNKNOWN。不要把 UNKNOWN 自动转换为竞争。详见[指标说明](docs/metrics.md)和[版本及许可证](docs/sources.md)。
 
@@ -35,17 +35,17 @@ bash run_all.sh
 
 `--smoke` 首次会下载并验证全部输入、加载或构建镜像，然后执行两个 Faial 示例、RacerF 每种配置六个样例、Goblint 十二个分层样例。正式执行不依赖先运行烟雾测试。`bash run_all.sh` 会自动调用 `setup.sh`，下载工具和数据，在项目内创建绘图虚拟环境，将已有 logs 和 results 移至 `.cache/previous.*`，逐篇执行、抽取诊断并生成结果与图。预运行不会移动正式结果。请勿设置 `PYTHONOPTIMIZE` 或加 `-O`，输入检查依赖 Python 断言。
 
-第一次下载需要访问 Zenodo、GitHub、GitLab、SV-COMP、Docker Hub、Ubuntu、PyPI 和 CTAN。脚本会校验作者镜像、工具包、任务清单及程序哈希。Faial 镜像压缩包约 1.68 GB，加载后约 10.6 GB。SV-COMP 归档采用 HTTP Range 和 ZIP 校验按需读出相关目录，按 1,029 项分母逐一核对。Goblint 的 90 个 YAML、实际使用的输入及九个大型程序均有 SHA-256。
+第一次下载需要访问 Zenodo、GitHub、GitLab、SV-COMP、Docker Hub、Ubuntu、PyPI 和 CTAN。脚本会校验作者镜像、工具包、任务清单及程序哈希。Faial 镜像压缩包约 1.68 GB，加载后约 10.6 GB。SV-COMP 归档采用 HTTP Range 和 ZIP 校验按需读出相关目录，按 1,029 项分母逐一核对。Goblint 的 90 个 YAML 及对应的实际输入均有 SHA-256。
 
-### 执行参数与时间
+### 分析配置与运行上限
 
-|脚本|工具设置|本地正式阶段实测|
-|---|---|---|
-|`scripts/faial.sh`|作者镜像 855，Ubuntu 22.04.4，Python 3.10.12，单核，`FAIAL_MEMORY=1400m`，单内核 300 秒|50 分 30 秒|
-|`scripts/racer.sh`|竞赛版 2025，Ubuntu 24.04，GCC 13.3，Python 3.12.3，ILP32，900 秒，`MEMORY=7g`。默认 `JOBS=4`，本次 `JOBS=5`|三种合计 98 分 15 秒|
-|`scripts/goblint.sh`|svcomp27，Ubuntu 26.04，GCC 15.2，Python 3.14.4，LP64，单核，300 秒，`GOB_MEMORY=4g`|3 分 13 秒，包括 12 项复核和 36 次计时|
+|脚本|工具设置|
+|---|---|
+|`scripts/faial.sh`|作者镜像 855，Ubuntu 22.04.4，Python 3.10.12，单核，`FAIAL_MEMORY=1400m`，单内核 300 秒|
+|`scripts/racer.sh`|竞赛版 2025，Ubuntu 24.04，GCC 13.3，Python 3.12.3，ILP32，900 秒，`MEMORY=7g`。默认 `JOBS=4`，本次 `JOBS=5`|
+|`scripts/goblint.sh`|svcomp27，Ubuntu 26.04，GCC 15.2，Python 3.14.4，LP64，单核，300 秒，`GOB_MEMORY=4g`|
 
-以上记录为各阶段起止跨度。前两篇在这次数据采集中存在时间重叠。一键命令按论文串行，按这些阶段之和估计约 2.5 小时，另加下载、构建及检查。实际耗时随处理器和转译环境变化。用 `JOBS=5 bash run_all.sh` 复用本次 RacerF 并发数。内存紧张可用 `JOBS=1 MEMORY=4g bash run_all.sh`，任务集合保持不变。已缓存三个镜像时可设 `READY_IMAGES=1` 跳过镜像构建，`PLOT=0` 可跳过绘图安装与出图。
+一键命令按论文串行执行。用 `JOBS=5 bash run_all.sh` 复用本次 RacerF 并发数。内存紧张可用 `JOBS=1 MEMORY=4g bash run_all.sh`，任务集合保持不变。已缓存三个镜像时可设 `READY_IMAGES=1` 跳过镜像构建，`PLOT=0` 可跳过绘图安装与出图。
 
 ### 单独运行及重新绘图
 
@@ -66,17 +66,17 @@ python3 -m venv .cache/figenv
 .cache/figenv/bin/python scripts/plot.py
 ```
 
-三图均用黑白印刷样式，输出为矢量 PDF 与 300 dpi PNG。图 1 的虚线给出中位数，图 2 的柱高表示组内百分比、数字表示程序数，图 3 在相同刻度下用空心点和实心点标记原文与复现值。原始计数、时间与分母均直接读取 CSV。
+[RacerF 判定分布图](results/figures/decisions.pdf)将有竞争和无竞争的程序分开，按策略对照正确、错误和未决三类判定。柱高表示组内百分比，柱顶数字表示程序数。程序直接读取 [summary.csv](results/summary.csv)，输出黑白矢量 PDF 与 300 dpi PNG。
 
 首次出图自动从 [CTAN](https://ctan.org/pkg/fandol) 获取约 4.7 MiB 的 Fandol 宋体。若需离线绘图，提前将同版本的 FandolSong-Regular.otf 放入项目的 .cache 目录，校验值见 [字体脚本](scripts/chart_font.py)。不需要安装系统字体。仅复算 CSV 时无需字体。
 
 ## 输出和核验
 
 - [configs](configs) 存放输入及标签、原文摘要和程序校验值。首次运行将实际程序与工具下载至忽略目录 `.cache`。
-- [logs](logs) 只发布输入标识、判定、状态、时间、散列和必要的运行记录。原始 JSON、文本、见证及上游代码只在重跑的机器保留。
+- [logs](logs) 只发布输入标识、判定、状态、散列和必要的运行记录。原始 JSON、文本、见证及上游代码只在重跑的机器保留。
 - [comparison.csv](results/comparison.csv) 比较由原文计数换算的指标，百分数差为百分点。未公开独立结果的设置不补造原文数值。
-- [FaialAA](results/faial) 含表 1–4、成对正确数、成本。[RacerF](results/racerf) 含逐任务结果、未决来源、18 项分歧及其交集。[Goblint](results/goblint) 含三值结论、告警、分组和表 2 的时间对照。[figures](results/figures) 含三张矢量 PDF 及 PNG。
-- `--verify` 不重做第三方见证验证、编译器证明、竞赛排名或其他团队基线。`scripts/plot.py` 只读取实际结果和注明来源的原表基准值。
+- [FaialAA](results/faial) 含表 1–4 的分类结果与成对正确数。[RacerF](results/racerf) 含逐任务结果、未决来源、18 项分歧及其交集。[Goblint](results/goblint) 含三值结论、告警、分组和 12 项双格式核对记录。[figures](results/figures) 存放判定分布图。
+- `--verify` 不重做第三方见证验证、编译器证明、竞赛排名或其他团队基线。`scripts/plot.py` 只读取复现结果的汇总计数。
 
 ## 已知差异与故障处理
 

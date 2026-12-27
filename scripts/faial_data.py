@@ -15,8 +15,7 @@ def aa_logs(d):
         assert bool(alarms)==any(t['status']=='racy' for t in kernels)
         yield dict(input=r['filename'],source_sha1=r['sha1'],rc=r['return_code'],log_sha256=sha(b),
                   status='T-R' if alarms['CIDI'] else 'P-R' if alarms else 'D',
-                  **{k:alarms[k] for k in GROUPS},
-                  time_s=round(float(r['elapsed_time'])*1024,3),rss_kib=r['used_memory'])
+                  **{k:alarms[k] for k in GROUPS})
 def extract(d=L/'faial'):
     log=(d/'console.log').read_text()
     stages=re.split(r'(?m)^(pre-aa|post-aa|cav14-aa|pre-gv|cav14-fl)$',log)
@@ -29,7 +28,10 @@ def extract(d=L/'faial'):
     evidence.append('Approximation analysis: 987 source files (226 + 761)')
     stamps=[line for line in log.splitlines() if re.match('[A-Z][a-z]{2} .* UTC [0-9]{4}$',line)]
     evidence.extend(stamps)
-    evidence+=log[log.rindex('data/logs/pre-commit/aa'):].splitlines()
+    for folder in ('data/logs/pre-commit/aa','data/logs/post-commit/aa','data/logs/cav14/aa','data/results'):
+        n=re.search(r'(?m)^'+re.escape(folder)+r'\n(\d+)$',log)
+        assert n,folder
+        evidence.extend([folder,n[1]])
     (d/'run.log').write_text('\n'.join(evidence)+'\n')
     for subset,n in [('pre-commit',6),('post-commit',6),('cav14',226)]:
         rows=list(aa_logs(d/subset))

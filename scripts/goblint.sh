@@ -11,8 +11,7 @@ name=race26-$stage-$$
 docker run --name "$name" --platform linux/amd64 --network none --memory "${GOB_MEMORY:-4g}" --cpus 1 -i race26:goblint bash -ec '
 python3 -c "import tarfile,sys;tarfile.open(fileobj=sys.stdin.buffer,mode=\"r|\").extractall(filter=\"fully_trusted\")"
 ./goblint/goblint --version; gcc --version | head -1; python3 -V
-python3 run_gob.py "$1"
-cat /sys/fs/cgroup/memory.peak' bash "$stage" < .cache/gob/job.tar | tee "$dest/console.log"
+python3 run_gob.py "$1"' bash "$stage" < .cache/gob/job.tar | tee "$dest/console.log"
 docker cp "$name":/job/out/. "$dest/"
 docker rm "$name"
 if [ "$stage" = pilot ]; then

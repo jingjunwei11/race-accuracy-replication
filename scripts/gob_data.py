@@ -1,44 +1,18 @@
 """Goblint: separate no-data-race diagnostics from property-verification verdicts."""
 from metrics import *
-from statistics import mean
 import re, gzip, hashlib
 d=L/'goblint'
 o=R/'goblint'
 def validate():
-    for name in ['core','bench']:
-        for row in read(d/(name+'.csv')):
-            p=d/'raw'/(row['mode']+'_'+row['task'].replace('/','_')+'.log.gz')
-            command,b=gzip.decompress(p.read_bytes()).split(b'\n',1)
-            assert command.startswith(b'timeout -k 5 300 ./goblint')
-            assert hashlib.sha256(b).hexdigest()==row['stdout_sha256']
-            v=re.findall(rb'^SV-COMP result: (\w+)',b,re.M)
-            assert (v[-1].decode() if v else '')==row['verdict']
-            assert int(b'[Warning][Race] Memory location' in b)==int(row['race_alarm'])
+    for row in read(d/'bench.csv'):
+        p=d/'raw'/(row['mode']+'_'+row['task'].replace('/','_')+'.log.gz')
+        command,b=gzip.decompress(p.read_bytes()).split(b'\n',1)
+        assert command.startswith(b'timeout -k 5 300 ./goblint')
+        assert hashlib.sha256(b).hexdigest()==row['stdout_sha256']
+        v=re.findall(rb'^SV-COMP result: (\w+)',b,re.M)
+        assert (v[-1].decode() if v else '')==row['verdict']
+        assert int(b'[Warning][Race] Memory location' in b)==int(row['race_alarm'])
     print('Checked Goblint raw command records, log hashes, verdicts and alarms')
-def core():
-    rows=read(d/'core.csv')
-    data={(r['task'],r['mode']):r for r in rows}
-    assert len(data)==len(rows)==36
-    results=[]
-    for ref in read(C/'core_published.csv'):
-        name=ref['program']
-        base=data[name,'base']
-        for k in ('base','once','barriers','locked'):
-            r=data[name,k]
-            wall=float(r['seconds'])
-            after='NA' if int(r['rc']) or int(base['rc']) else '%.2f'%(100*(wall/float(base['seconds'])-1))
-            before=ref.get(k+'_pct','0')
-            results.append(dict(program=name,mode=k,rc=r['rc'],paper_s=ref[k],observed_s=r['seconds'],
-                         abs_seconds=diff(ref[k],r['seconds']) if not int(r['rc']) else 'NA',
-                         paper_overhead=before,observed_overhead=after,abs_pp=diff(before,after)))
-    write(o/'table2.csv',results)
-    rows=[]
-    for k,ref in [('once','4.0'),('barriers','4.0'),('locked','20.7')]:
-        good=[z for z in results if z['mode']==k and z['observed_overhead']!='NA']
-        overhead=('%.2f'%mean(100*(float(data[z['program'],k]['seconds'])/float(data[z['program'],'base']['seconds'])-1) for z in good)
-                  if len(good)==9 else 'NA')
-        rows.append(dict(mode=k,N=len(good),paper_overhead=ref,observed_overhead=overhead,abs_pp=diff(ref,overhead)))
-    write(o/'cost.csv',rows)
 def goblint():
     cases=index(read(C/'aplas.csv'),'task')
     log=read(d/'bench.csv')
@@ -56,7 +30,7 @@ def goblint():
         pred={'false':'positive','true':'negative'}.get(v,'unknown')
         out.append(dict(task=t,group=a['group'],property=a['property'],expected=a['expected'],
             label='negative' if a['expected']=='true' else 'positive',rc=r['rc'],verdict=v,diagnostic=warn,
-            decision=pred,seconds=r['seconds']))
+            decision=pred))
         if t in extra:
             z=extra[t]
             pairs.append(dict(task=t,c=v,i=z['verdict'],c_alarm=r['race_alarm'],i_alarm=z['race_alarm'],
@@ -86,6 +60,5 @@ def goblint():
     for prop,field,meth in [('no-data-race','diagnostic','Goblint-alert'),('no-data-race','decision','Goblint-verdict'),
                             ('unreach-call','decision','Goblint-reachability')]:
         scores.append(dict(method=meth,scope=prop,**count([r for r in out if r['property']==prop],field)))
-    core()
     return scores
 if __name__=='__main__':validate()

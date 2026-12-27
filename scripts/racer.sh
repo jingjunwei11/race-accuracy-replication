@@ -16,7 +16,7 @@ function run_one_stage() {
     fi
     mkdir -p "$dest"
     echo "Starting $mode, ${JOBS:-4} jobs"
-    docker run --name "$name" --platform linux/amd64 --network none --memory "${MEMORY:-7g}" -i -e JOBS="${JOBS:-4}" ${args[@]+"${args[@]}"} race25:base bash -ec 'tar xf -; gcc --version|head -1; python3 -V; python3 run_racer.py combined under over; cat /sys/fs/cgroup/memory.peak' < .cache/sv25/run.tar | tee "$dest/console.log"
+    docker run --name "$name" --platform linux/amd64 --network none --memory "${MEMORY:-7g}" -i -e JOBS="${JOBS:-4}" ${args[@]+"${args[@]}"} race25:base bash -ec 'tar xf -; gcc --version|head -1; python3 -V; python3 run_racer.py combined under over' < .cache/sv25/run.tar | tee "$dest/console.log"
     docker cp "$name":/job/out/. "$dest/"
     docker rm "$name"
     if [[ "$mode" == pilot ]]; then

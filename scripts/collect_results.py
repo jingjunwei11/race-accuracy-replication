@@ -54,7 +54,7 @@ def racer():
             pred=flag if flag in ('safe','race') else 'unknown'
             ref={'true':'safe','false(no-data-race)':'race'}.get(info['contest_result'],'unknown')
             obs[t]=dict(task=t,category=t.split('/')[0],label=info['label'],prediction=pred,
-                        raw=flag,seconds=row['seconds'],contest_combined=ref)
+                        raw=flag,contest_combined=ref)
         methods[mode]=obs
         rows=list(obs.values())
         write(R/'racerf'/(mode+'.csv'),rows)
