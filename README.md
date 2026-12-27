@@ -23,7 +23,7 @@ git diff --exit-code -- results
 
 ## 在原始程序上重跑
 
-需要可运行 AMD64 Linux 容器的 Docker Engine 或 Docker Desktop，推荐原生 Linux x86-64。实测 macOS 26.6、Apple M5、16 GiB 主机、Colima Linux 虚拟机 6 vCPU 与 9 GiB 内存、VZ + Rosetta。Docker 客户端 29.9.3、服务端 29.5.2。建议虚拟机至少 9 GiB 可用内存，磁盘预留 30 GB，宿主预留 6 GB。分析无需 GPU。宿主需 Bash、Python 3.9–3.12 及 venv、Git、curl、tar 和常用 Unix 工具。绘图使用 NumPy 2.0.2、Matplotlib 3.9.4。
+需要可运行 AMD64 Linux 容器的 Docker Engine 或 Docker Desktop，推荐原生 Linux x86-64。实测 macOS 26.6、Apple M5、16 GiB 主机、Colima Linux 虚拟机 6 vCPU 与 9 GiB 内存、VZ + Rosetta。Docker 客户端 29.9.3、服务端 29.5.2。建议虚拟机至少 9 GiB 可用内存，磁盘预留 30 GB，宿主预留 6 GB。分析无需 GPU。宿主需 Bash、Python 3.9–3.12 及 venv、Git、curl、tar 和常用 Unix 工具。绘图使用 NumPy 2.0.2、Matplotlib 3.9.4、FontTools 4.60.2。
 
 在 Debian 或 Ubuntu 主机可用 `sudo apt-get install bash git curl tar python3 python3-venv` 安装一般依赖。请先配置可用的 Docker daemon。Apple Silicon 需启用 AMD64 支持。所有容器通过输入流取得任务，无需映射主机目录。一次运行只使用当前 Docker context，默认不会创建或停止虚拟机。
 
@@ -35,7 +35,7 @@ bash run_all.sh
 
 `--smoke` 首次会下载并验证全部输入、加载或构建镜像，然后执行两个 Faial 示例、RacerF 每种配置六个样例、Goblint 十二个分层样例。正式执行不依赖先运行烟雾测试。`bash run_all.sh` 会自动调用 `setup.sh`，下载工具和数据，在项目内创建绘图虚拟环境，将已有 logs 和 results 移至 `.cache/previous.*`，逐篇执行、抽取诊断并生成结果与图。预运行不会移动正式结果。请勿设置 `PYTHONOPTIMIZE` 或加 `-O`，输入检查依赖 Python 断言。
 
-第一次下载需要访问 Zenodo、GitHub、GitLab、SV-COMP、Docker Hub、Ubuntu 和 PyPI。脚本会校验作者镜像、工具包、任务清单及程序哈希。Faial 镜像压缩包约 1.68 GB，加载后约 10.6 GB。SV-COMP 归档采用 HTTP Range 和 ZIP 校验按需读出相关目录，按 1,029 项分母逐一核对。Goblint 的 90 个 YAML、实际使用的输入及九个大型程序均有 SHA-256。
+第一次下载需要访问 Zenodo、GitHub、GitLab、SV-COMP、Docker Hub、Ubuntu、PyPI 和 CTAN。脚本会校验作者镜像、工具包、任务清单及程序哈希。Faial 镜像压缩包约 1.68 GB，加载后约 10.6 GB。SV-COMP 归档采用 HTTP Range 和 ZIP 校验按需读出相关目录，按 1,029 项分母逐一核对。Goblint 的 90 个 YAML、实际使用的输入及九个大型程序均有 SHA-256。
 
 ### 执行参数与时间
 
@@ -65,6 +65,10 @@ python3 -m venv .cache/figenv
 .cache/figenv/bin/python -m pip install -r requirements.txt
 .cache/figenv/bin/python scripts/plot.py
 ```
+
+三图均用黑白印刷样式，输出为矢量 PDF 与 300 dpi PNG。图 1 的虚线给出中位数，图 2 的柱高表示组内百分比、数字表示程序数，图 3 在相同刻度下用空心点和实心点标记原文与复现值。原始计数、时间与分母均直接读取 CSV。
+
+首次出图自动从 [CTAN](https://ctan.org/pkg/fandol) 获取约 4.7 MiB 的 Fandol 宋体。若需离线绘图，提前将同版本的 FandolSong-Regular.otf 放入项目的 .cache 目录，校验值见 [字体脚本](scripts/chart_font.py)。不需要安装系统字体。仅复算 CSV 时无需字体。
 
 ## 输出和核验
 
