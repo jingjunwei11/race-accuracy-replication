@@ -1,0 +1,9 @@
+method,scope,n,positive,negative,tp,tn,fp,fn,unresolved_positive,unresolved_negative,unresolved,correct,decisions,accuracy,coverage,decided_accuracy,precision,recall,f1,decided_recall,decided_f1,fpr,negative_hit_rate
+FaialAA-alert,6 paired versions x 2,12,6,6,6,5,1,0,0,0,0,11,12,91.67,100.00,91.67,85.71,100.00,92.31,100.00,92.31,16.67,83.33
+FaialAA-definite,sensitivity: P-R abstains,12,6,6,5,5,0,0,1,1,2,10,10,83.33,83.33,100.00,100.00,83.33,90.91,100.00,100.00,0.00,83.33
+RacerF,NoDataRace-Main 2025 (paper roster),1029,235,794,98,674,4,0,137,116,253,772,776,75.02,75.41,99.48,96.08,41.70,58.16,100.00,98.00,0.50,84.89
+RacerF-under,NoDataRace-Main 2025 (paper roster),1029,235,794,98,680,4,5,132,110,242,778,787,75.61,76.48,98.86,96.08,41.70,58.16,95.15,95.61,0.50,85.64
+RacerF-over,NoDataRace-Main 2025 (paper roster),1029,235,794,92,674,6,0,143,114,257,766,772,74.44,75.02,99.22,93.88,39.15,55.26,100.00,96.84,0.76,84.89
+Goblint-alert,no-data-race,63,36,27,36,27,0,0,0,0,0,63,63,100.00,100.00,100.00,100.00,100.00,100.00,100.00,100.00,0.00,100.00
+Goblint-verdict,no-data-race,63,36,27,0,27,0,0,36,0,36,27,27,42.86,42.86,100.00,NA,0.00,0.00,NA,NA,0.00,100.00
+Goblint-reachability,unreach-call,27,11,16,0,16,0,0,11,0,11,16,16,59.26,59.26,100.00,NA,0.00,0.00,NA,NA,0.00,100.00

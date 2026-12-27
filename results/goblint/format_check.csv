@@ -1,0 +1,13 @@
+task,c,i,c_alarm,i_alarm,same
+pthread-barrier/norace-race-after-barrier,unknown,unknown,1,1,1
+pthread-barrier/norace-race-before-barrier,unknown,unknown,1,1,1
+pthread-barrier/norace-race-between-barriers,unknown,unknown,1,1,1
+pthread-barrier/norace-race-mutex-mismatch,unknown,unknown,1,1,1
+pthread-barrier/norace-race-write-before-barrier,unknown,unknown,1,1,1
+pthread-barrier/norace-safe-four-way-barrier,true,true,0,0,1
+pthread-barrier/norace-safe-mutex-after-barrier,true,true,0,0,1
+pthread-barrier/norace-safe-mutex-protected-writes,true,true,0,0,1
+pthread-barrier/norace-safe-ordered-writes,true,true,0,0,1
+pthread-barrier/norace-safe-thread-local-writes,true,true,0,0,1
+pthread-barrier/norace-safe-write-before-barrier,true,true,0,0,1
+pthread-barrier/norace-safe-write-before-thread-creation,true,true,0,0,1

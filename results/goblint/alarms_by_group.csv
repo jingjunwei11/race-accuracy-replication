@@ -1,0 +1,5 @@
+group,n,positive,negative,tp,tn,fp,fn,unresolved_positive,unresolved_negative,unresolved,correct,decisions,accuracy,coverage,decided_accuracy,precision,recall,f1,decided_recall,decided_f1,fpr,negative_hit_rate
+once,15,6,9,6,9,0,0,0,0,0,15,15,100.00,100.00,100.00,100.00,100.00,100.00,100.00,100.00,0.00,100.00
+barrier,12,5,7,5,7,0,0,0,0,0,12,12,100.00,100.00,100.00,100.00,100.00,100.00,100.00,100.00,0.00,100.00
+creation,18,13,5,13,5,0,0,0,0,0,18,18,100.00,100.00,100.00,100.00,100.00,100.00,100.00,100.00,0.00,100.00
+descendant,18,12,6,12,6,0,0,0,0,0,18,18,100.00,100.00,100.00,100.00,100.00,100.00,100.00,100.00,0.00,100.00

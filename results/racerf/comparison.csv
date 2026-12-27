@@ -1,0 +1,9 @@
+metric,published,observed,absolute_delta,match
+any single strategy vs combined (union),11,18,7,0
+unresolved,253,253,0,1
+exit 1,17,17,0,1
+exit 10,3,3,0,1
+exit 11,57,57,0,1
+unknown with rc=0,176,176,0,1
+active waiting,20,20,0,1
+other inconclusive,156,156,0,1

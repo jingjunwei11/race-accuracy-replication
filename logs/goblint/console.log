@@ -1,0 +1,149 @@
+Goblint version: tags/svcomp27-0-g69e8eb70b
+Cil version:     2.1.1-42-g59ed1d8
+Dune profile:    release
+OCaml version:   4.14.2
+OCaml flambda:   true
+Build time:      2026-11-16T18:21:12
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+2026-12-27T04:57:28+00:00 begin
+2026-12-27T04:57:28+00:00 bench 1 pthread-once/norace-race-child-once-vs-main-write source 0 unknown 0.373526
+2026-12-27T04:57:29+00:00 bench 2 pthread-once/norace-race-distinct-once-objects source 0 unknown 0.373776
+2026-12-27T04:57:29+00:00 bench 3 pthread-once/norace-race-distinct-once-state source 0 unknown 0.377850
+2026-12-27T04:57:29+00:00 bench 4 pthread-once/norace-race-once-init-vs-main-write source 0 unknown 0.373485
+2026-12-27T04:57:30+00:00 bench 5 pthread-once/norace-race-once-pointer-changes source 0 unknown 0.376561
+2026-12-27T04:57:30+00:00 bench 6 pthread-once/norace-race-thread-created-inside-once source 0 unknown 0.384765
+2026-12-27T04:57:31+00:00 bench 7 pthread-once/norace-safe-init-function-pointer-joined source 0 true 0.389485
+2026-12-27T04:57:31+00:00 bench 8 pthread-once/norace-safe-init-function-pointer source 0 true 0.384055
+2026-12-27T04:57:31+00:00 bench 9 pthread-once/norace-safe-nested-once-thread source 0 true 0.390757
+2026-12-27T04:57:32+00:00 bench 10 pthread-once/norace-safe-once-before-and-after-thread source 0 true 0.378841
+2026-12-27T04:57:32+00:00 bench 11 pthread-once/norace-safe-once-before-thread source 0 true 0.408240
+2026-12-27T04:57:32+00:00 bench 12 pthread-once/norace-safe-once-pointer-shared source 0 true 0.393637
+2026-12-27T04:57:33+00:00 bench 13 pthread-once/norace-safe-repeated-once-call source 0 true 0.385288
+2026-12-27T04:57:33+00:00 bench 14 pthread-once/norace-safe-shared-once-workers source 0 true 0.375615
+2026-12-27T04:57:34+00:00 bench 15 pthread-once/norace-safe-single-once-execution source 0 true 0.385228
+2026-12-27T04:57:34+00:00 bench 16 pthread-once/unreach-reachable-distinct-once-objects source 0 unknown 0.302315
+2026-12-27T04:57:34+00:00 bench 17 pthread-once/unreach-reachable-once-noop source 0 unknown 0.306281
+2026-12-27T04:57:35+00:00 bench 18 pthread-once/unreach-reachable-repeated-once-call source 0 unknown 0.301787
+2026-12-27T04:57:35+00:00 bench 19 pthread-once/unreach-reachable-single-init-wrong-count source 0 unknown 0.299861
+2026-12-27T04:57:35+00:00 bench 20 pthread-once/unreach-reachable-three-once-objects source 0 unknown 0.304635
+2026-12-27T04:57:35+00:00 bench 21 pthread-once/unreach-unreachable-conditional-once source 0 true 0.300920
+2026-12-27T04:57:36+00:00 bench 22 pthread-once/unreach-unreachable-dynamic-once-pointers source 0 true 0.307532
+2026-12-27T04:57:36+00:00 bench 23 pthread-once/unreach-unreachable-function-pointer-init source 0 true 0.299657
+2026-12-27T04:57:36+00:00 bench 24 pthread-once/unreach-unreachable-repeated-once-call source 0 true 0.301118
+2026-12-27T04:57:37+00:00 bench 25 pthread-once/unreach-unreachable-repeated-once source 0 true 0.300769
+2026-12-27T04:57:37+00:00 bench 26 pthread-once/unreach-unreachable-single-init source 0 true 0.316750
+2026-12-27T04:57:37+00:00 bench 27 pthread-once/unreach-unreachable-struct-once-objects source 0 true 0.334750
+2026-12-27T04:57:38+00:00 bench 28 pthread-once/unreach-unreachable-zero-initialized-once source 0 true 0.326769
+2026-12-27T04:57:38+00:00 bench 29 pthread-barrier/norace-race-after-barrier source 0 unknown 0.390190
+2026-12-27T04:57:38+00:00 bench 30 pthread-barrier/norace-race-after-barrier yaml_source 0 unknown 0.316643
+2026-12-27T04:57:39+00:00 bench 31 pthread-barrier/norace-race-before-barrier source 0 unknown 0.382625
+2026-12-27T04:57:39+00:00 bench 32 pthread-barrier/norace-race-before-barrier yaml_source 0 unknown 0.337999
+2026-12-27T04:57:40+00:00 bench 33 pthread-barrier/norace-race-between-barriers source 0 unknown 0.456350
+2026-12-27T04:57:40+00:00 bench 34 pthread-barrier/norace-race-between-barriers yaml_source 0 unknown 0.324740
+2026-12-27T04:57:40+00:00 bench 35 pthread-barrier/norace-race-mutex-mismatch source 0 unknown 0.395588
+2026-12-27T04:57:41+00:00 bench 36 pthread-barrier/norace-race-mutex-mismatch yaml_source 0 unknown 0.317668
+2026-12-27T04:57:41+00:00 bench 37 pthread-barrier/norace-race-write-before-barrier source 0 unknown 0.390744
+2026-12-27T04:57:41+00:00 bench 38 pthread-barrier/norace-race-write-before-barrier yaml_source 0 unknown 0.320121
+2026-12-27T04:57:42+00:00 bench 39 pthread-barrier/norace-safe-four-way-barrier source 0 true 0.432623
+2026-12-27T04:57:42+00:00 bench 40 pthread-barrier/norace-safe-four-way-barrier yaml_source 0 true 0.333660
+2026-12-27T04:57:43+00:00 bench 41 pthread-barrier/norace-safe-mutex-after-barrier source 0 true 0.469237
+2026-12-27T04:57:43+00:00 bench 42 pthread-barrier/norace-safe-mutex-after-barrier yaml_source 0 true 0.335297
+2026-12-27T04:57:43+00:00 bench 43 pthread-barrier/norace-safe-mutex-protected-writes source 0 true 0.388468
+2026-12-27T04:57:44+00:00 bench 44 pthread-barrier/norace-safe-mutex-protected-writes yaml_source 0 true 0.345868
+2026-12-27T04:57:44+00:00 bench 45 pthread-barrier/norace-safe-ordered-writes source 0 true 0.399770
+2026-12-27T04:57:44+00:00 bench 46 pthread-barrier/norace-safe-ordered-writes yaml_source 0 true 0.316454
+2026-12-27T04:57:45+00:00 bench 47 pthread-barrier/norace-safe-thread-local-writes source 0 true 0.386427
+2026-12-27T04:57:45+00:00 bench 48 pthread-barrier/norace-safe-thread-local-writes yaml_source 0 true 0.323812
+2026-12-27T04:57:45+00:00 bench 49 pthread-barrier/norace-safe-write-before-barrier source 0 true 0.387633
+2026-12-27T04:57:46+00:00 bench 50 pthread-barrier/norace-safe-write-before-barrier yaml_source 0 true 0.314152
+2026-12-27T04:57:46+00:00 bench 51 pthread-barrier/norace-safe-write-before-thread-creation source 0 true 0.380498
+2026-12-27T04:57:46+00:00 bench 52 pthread-barrier/norace-safe-write-before-thread-creation yaml_source 0 true 0.318776
+2026-12-27T04:57:47+00:00 bench 53 pthread-barrier/unreach-reachable-conditional-wait source 0 unknown 0.315787
+2026-12-27T04:57:47+00:00 bench 54 pthread-barrier/unreach-reachable-four-party-wait source 0 unknown 0.328752
+2026-12-27T04:57:47+00:00 bench 55 pthread-barrier/unreach-reachable-process-shared-wait source 0 unknown 0.344255
+2026-12-27T04:57:48+00:00 bench 56 pthread-barrier/unreach-reachable-single-wait source 0 unknown 0.316066
+2026-12-27T04:57:48+00:00 bench 57 pthread-barrier/unreach-reachable-two-waiters source 0 unknown 0.313386
+2026-12-27T04:57:48+00:00 bench 58 pthread-barrier/unreach-reachable-two-worker-wait source 0 unknown 0.327425
+2026-12-27T04:57:49+00:00 bench 59 pthread-barrier/unreach-unreachable-barrier-mutex-deadlock source 0 true 0.319605
+2026-12-27T04:57:49+00:00 bench 60 pthread-barrier/unreach-unreachable-conditional-wait source 0 true 0.312899
+2026-12-27T04:57:49+00:00 bench 61 pthread-barrier/unreach-unreachable-cross-barrier-order source 0 true 0.316688
+2026-12-27T04:57:50+00:00 bench 62 pthread-barrier/unreach-unreachable-insufficient-participants source 0 true 0.316014
+2026-12-27T04:57:50+00:00 bench 63 pthread-barrier/unreach-unreachable-late-thread-wait source 0 true 0.317883
+2026-12-27T04:57:50+00:00 bench 64 pthread-barrier/unreach-unreachable-nested-thread-wait source 0 true 0.315946
+2026-12-27T04:57:51+00:00 bench 65 pthread-barrier/unreach-unreachable-nonwaiting-thread source 0 true 0.329746
+2026-12-27T04:57:51+00:00 bench 66 pthread-barrier/unreach-unreachable-reversed-barriers source 0 true 0.320546
+2026-12-27T04:57:51+00:00 bench 67 pthread-locked-creation-race-challenges/ctcs-race-conditional-creation-lock source 0 unknown 0.409941
+2026-12-27T04:57:52+00:00 bench 68 pthread-locked-creation-race-challenges/ctcs-race-create-before-recursive-relock source 0 unknown 0.326578
+2026-12-27T04:57:52+00:00 bench 69 pthread-locked-creation-race-challenges/ctcs-race-create-without-lock source 0 unknown 0.389493
+2026-12-27T04:57:52+00:00 bench 70 pthread-locked-creation-race-challenges/ctcs-race-join-before-unlock source 0 unknown 0.386991
+2026-12-27T04:57:53+00:00 bench 71 pthread-locked-creation-race-challenges/ctcs-race-nested-creation-lock source 0 unknown 0.424604
+2026-12-27T04:57:53+00:00 bench 72 pthread-locked-creation-race-challenges/ctcs-race-recursive-lock-before-create source 0 unknown 0.322556
+2026-12-27T04:57:54+00:00 bench 73 pthread-locked-creation-race-challenges/ctcs-race-recursive-thread-creation source 0 unknown 0.389295
+2026-12-27T04:57:54+00:00 bench 74 pthread-locked-creation-race-challenges/ctcs-race-reused-thread-id source 0 unknown 0.380555
+2026-12-27T04:57:54+00:00 bench 75 pthread-locked-creation-race-challenges/ctcs-race-same-thread-lockset source 0 unknown 0.375706
+2026-12-27T04:57:55+00:00 bench 76 pthread-locked-creation-race-challenges/ctcs-race-shared-lock-multiple-threads source 0 unknown 0.386768
+2026-12-27T04:57:55+00:00 bench 77 pthread-locked-creation-race-challenges/ctcs-race-unknown-unlock-before-join source 0 unknown 0.389291
+2026-12-27T04:57:55+00:00 bench 78 pthread-locked-creation-race-challenges/ctcs-race-unlock-before-join source 0 unknown 0.389532
+2026-12-27T04:57:56+00:00 bench 79 pthread-locked-creation-race-challenges/ctcs-race-unrelated-lock-before-join source 0 unknown 0.389319
+2026-12-27T04:57:56+00:00 bench 80 pthread-locked-creation-race-challenges/ctcs-safe-conditional-create-under-lock source 0 true 0.379674
+2026-12-27T04:57:57+00:00 bench 81 pthread-locked-creation-race-challenges/ctcs-safe-create-under-lock-join source 0 true 0.387859
+2026-12-27T04:57:57+00:00 bench 82 pthread-locked-creation-race-challenges/ctcs-safe-descendant-after-unlock source 0 true 0.392461
+2026-12-27T04:57:57+00:00 bench 83 pthread-locked-creation-race-challenges/ctcs-safe-nested-create-under-lock source 0 true 0.406746
+2026-12-27T04:57:58+00:00 bench 84 pthread-locked-creation-race-challenges/ctcs-safe-nested-create-unrelated-lock source 0 true 0.444159
+2026-12-27T04:57:58+00:00 bench 85 pthread-locked-creation-race-challenges/hb-race-conditional-main-unlock source 0 unknown 0.393311
+2026-12-27T04:57:59+00:00 bench 86 pthread-locked-creation-race-challenges/hb-race-conditional-thread-lock source 0 unknown 0.386575
+2026-12-27T04:57:59+00:00 bench 87 pthread-locked-creation-race-challenges/hb-race-lock-after-creation source 0 unknown 0.419075
+2026-12-27T04:58:00+00:00 bench 88 pthread-locked-creation-race-challenges/hb-race-locked-thread-creation source 0 unknown 0.409949
+2026-12-27T04:58:00+00:00 bench 89 pthread-locked-creation-race-challenges/hb-race-multiple-creation-before-lock source 0 unknown 0.458358
+2026-12-27T04:58:00+00:00 bench 90 pthread-locked-creation-race-challenges/hb-race-recursive-relock source 0 unknown 0.337659
+2026-12-27T04:58:01+00:00 bench 91 pthread-locked-creation-race-challenges/hb-race-recursive-unlock source 0 unknown 0.336221
+2026-12-27T04:58:01+00:00 bench 92 pthread-locked-creation-race-challenges/hb-race-reused-thread-lockset source 0 unknown 0.408944
+2026-12-27T04:58:01+00:00 bench 93 pthread-locked-creation-race-challenges/hb-race-unknown-lock source 0 unknown 0.394929
+2026-12-27T04:58:02+00:00 bench 94 pthread-locked-creation-race-challenges/hb-race-unknown-unlock source 0 unknown 0.382060
+2026-12-27T04:58:02+00:00 bench 95 pthread-locked-creation-race-challenges/hb-race-unlocked-thread-creation source 0 unknown 0.376321
+2026-12-27T04:58:03+00:00 bench 96 pthread-locked-creation-race-challenges/hb-race-unrelated-held-lock source 0 unknown 0.388807
+2026-12-27T04:58:03+00:00 bench 97 pthread-locked-creation-race-challenges/hb-safe-conditional-create source 0 true 0.435865
+2026-12-27T04:58:03+00:00 bench 98 pthread-locked-creation-race-challenges/hb-safe-create-under-lock-no-join source 0 true 0.398865
+2026-12-27T04:58:04+00:00 bench 99 pthread-locked-creation-race-challenges/hb-safe-create-under-lock source 0 true 0.404273
+2026-12-27T04:58:04+00:00 bench 100 pthread-locked-creation-race-challenges/hb-safe-recursive-lock-double source 0 true 0.342795
+2026-12-27T04:58:05+00:00 bench 101 pthread-locked-creation-race-challenges/hb-safe-recursive-lock-single source 0 true 0.335673
+2026-12-27T04:58:05+00:00 bench 102 pthread-locked-creation-race-challenges/hb-safe-two-locks source 0 true 0.383556
+2026-12-27T04:58:06+00:00 core 1 cksum base 0  0.989890
+2026-12-27T04:58:07+00:00 core 2 cksum once 0  1.000209
+2026-12-27T04:58:08+00:00 core 3 cksum barriers 0  1.012449
+2026-12-27T04:58:09+00:00 core 4 cksum locked 0  1.113729
+2026-12-27T04:58:17+00:00 core 5 cp base 0  8.228603
+2026-12-27T04:58:26+00:00 core 6 cp once 0  8.380016
+2026-12-27T04:58:34+00:00 core 7 cp barriers 0  8.473918
+2026-12-27T04:58:44+00:00 core 8 cp locked 0  10.032059
+2026-12-27T04:58:46+00:00 core 9 cut base 0  1.505670
+2026-12-27T04:58:47+00:00 core 10 cut once 0  1.458809
+2026-12-27T04:58:49+00:00 core 11 cut barriers 0  1.459820
+2026-12-27T04:58:50+00:00 core 12 cut locked 0  1.685134
+2026-12-27T04:58:52+00:00 core 13 dd base 0  2.008480
+2026-12-27T04:58:54+00:00 core 14 dd once 0  2.072793
+2026-12-27T04:58:56+00:00 core 15 dd barriers 0  2.080020
+2026-12-27T04:58:59+00:00 core 16 dd locked 0  2.397042
+2026-12-27T04:59:09+00:00 core 17 df base 0  10.171738
+2026-12-27T04:59:20+00:00 core 18 df once 0  10.641641
+2026-12-27T04:59:30+00:00 core 19 df barriers 0  10.398185
+2026-12-27T04:59:43+00:00 core 20 df locked 0  13.035721
+2026-12-27T04:59:50+00:00 core 21 du base 0  6.718628
+2026-12-27T04:59:57+00:00 core 22 du once 0  7.001807
+2026-12-27T05:00:04+00:00 core 23 du barriers 0  6.897711
+2026-12-27T05:00:12+00:00 core 24 du locked 0  8.557802
+2026-12-27T05:00:14+00:00 core 25 nohup base 0  1.500846
+2026-12-27T05:00:15+00:00 core 26 nohup once 0  1.499071
+2026-12-27T05:00:17+00:00 core 27 nohup barriers 0  1.515435
+2026-12-27T05:00:19+00:00 core 28 nohup locked 0  1.708850
+2026-12-27T05:00:21+00:00 core 29 ptx base 0  2.858569
+2026-12-27T05:00:24+00:00 core 30 ptx once 0  2.979616
+2026-12-27T05:00:27+00:00 core 31 ptx barriers 0  2.914147
+2026-12-27T05:00:31+00:00 core 32 ptx locked 0  3.450836
+2026-12-27T05:00:33+00:00 core 33 tail base 0  2.497320
+2026-12-27T05:00:36+00:00 core 34 tail once 0  2.461991
+2026-12-27T05:00:38+00:00 core 35 tail barriers 0  2.512938
+2026-12-27T05:00:41+00:00 core 36 tail locked 0  2.966299
+2026-12-27T05:00:41+00:00 end
+489058304

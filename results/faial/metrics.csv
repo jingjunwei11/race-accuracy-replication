@@ -1,0 +1,3 @@
+method,scope,n,positive,negative,tp,tn,fp,fn,unresolved_positive,unresolved_negative,unresolved,correct,decisions,accuracy,coverage,decided_accuracy,precision,recall,f1,decided_recall,decided_f1,fpr,negative_hit_rate
+FaialAA-alert,6 paired versions x 2,12,6,6,6,5,1,0,0,0,0,11,12,91.67,100.00,91.67,85.71,100.00,92.31,100.00,92.31,16.67,83.33
+FaialAA-definite,sensitivity: P-R abstains,12,6,6,5,5,0,0,1,1,2,10,10,83.33,83.33,100.00,100.00,83.33,90.91,100.00,100.00,0.00,83.33

@@ -1,0 +1,9 @@
+metric,published,observed,absolute_delta
+drf,212,212,0
+potential_only,4,4,0
+confirmed,10,10,0
+true_alarms,18,18,0
+potential_alarms,11,11,0
+coverage,100.00,100.00,0.00
+timeouts,0,0,0
+crashes,0,0,0

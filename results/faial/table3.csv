@@ -1,0 +1,13 @@
+kernel,version,project,label,prediction,status,paper,observed,match,true_alarms,potential
+bucketPos,pre,OpenMM,race,race,T-R,T-R,T-R,1,1,0
+compRange,pre,OpenMM,race,race,T-R,T-R,T-R,1,1,0
+reduceVal,pre,OpenMM,race,race,T-R,T-R,T-R,1,7,0
+sortBucket,pre,OpenMM,race,race,P-R,P-R,P-R,1,0,16
+gradInput,pre,Megatron-LM,race,race,T-R,T-R,T-R,1,1,0
+layerNorm,pre,Megatron-LM,race,race,T-R,T-R,T-R,1,1,0
+bucketPos,post,OpenMM,safe,safe,D,D,D,1,0,0
+compRange,post,OpenMM,safe,safe,D,D,D,1,0,0
+reduceVal,post,OpenMM,safe,safe,D,D,D,1,0,0
+sortBucket,post,OpenMM,safe,race,P-R,FAIL,FAIL,1,0,20
+gradInput,post,Megatron-LM,safe,safe,D,D,D,1,0,0
+layerNorm,post,Megatron-LM,safe,safe,D,D,D,1,0,0

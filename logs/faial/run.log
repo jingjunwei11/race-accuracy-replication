@@ -1,0 +1,23 @@
+pre-aa: 6 new successful executions
+post-aa: 6 new successful executions
+cav14-aa: 226 new successful executions
+Approximation analysis: 987 source files (226 + 761)
+Sun Dec 27 03:15:22 UTC 2026
+Sun Dec 27 03:16:58 UTC 2026
+Sun Dec 27 03:33:12 UTC 2026
+Sun Dec 27 04:05:52 UTC 2026
+data/logs/pre-commit/aa
+6
+data/logs/post-commit/aa
+6
+data/logs/cav14/aa
+226
+data/results
+2
+497782784
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0

@@ -1,0 +1,7 @@
+combined,under,over,cases
+race,race,race,95
+race,race,unknown,7
+safe,safe,safe,674
+unknown,safe,race,3
+unknown,safe,unknown,8
+unknown,unknown,unknown,242

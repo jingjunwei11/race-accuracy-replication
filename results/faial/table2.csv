@@ -1,0 +1,11 @@
+input,source_sha1,rc,log_sha256,status,CIDI,CIDD,CDDI,CDDD,time_s,rss_kib
+CUDA50/3_Imaging/convolutionFFT2D/spPostprocess2D_kernel.cu,1483416a87efa6f7ddd6f1693b21a2f711aeb0c7,0,64e76d72ff08e4497d00a0b64f5a82468136cc7f7fd874945b7cca8bbb79af5b,T-R,1,0,0,0,3.94,85300
+CUDA50/3_Imaging/convolutionFFT2D/spPreprocess2D_kernel.cu,442e66595cb314caa0cbc72f71469fb004d122a3,0,2492b07f8c8e967553f93ac10dd0b3c1d60cf1d91128429fd997a3eddda61404,T-R,1,0,0,0,4.54,84440
+CUDA50/6_Advanced/scalarProd/scalarProd.cu,94edd7db40d7c92774119fbaa89058ea1ec7621b,0,d790365ec945a49b75bdf2229be71a58fcfecfd10f0132fe48d626a2ee6fd087,T-R,1,0,0,0,4.81,171200
+CUDA50/6_Advanced/scalarProd/scalarProdIntraGroup.cu,1f33ac96bcbcfeba6f3a70916065f250506fb772,0,1c7f2c8a985d084c1a753ba628f193696b38eaffdd84866c3135ba9c3349b025,T-R,1,0,0,0,4.98,170956
+CUDA50/6_Advanced/threadFenceReduction/reduceMultiPass.cu,c70f9efebd6a13c44f39b4a96e0850ab1d842022,0,6f71365995d33d5b157430b9eeacb2c16eb07301a5f9d4800bbe421dd841ca44,T-R,8,0,0,0,5.86,318712
+gpgpu-sim_ispass2009/LPS/laplace3d_kernel.cu,a5756ab275f70eed7599347125ad7c68c2ac95ca,0,58d07d766b97ac2bc71fac045fc0b9e0e9f458d1fca9f771b4e42b04edeb0c22,T-R,2,0,0,0,5.82,126448
+gpgpu-sim_ispass2009/STO/md5.cu,ac3244cdf7be275d18d483cf06cce285edb49458,0,9a3e4234af02b9ae550ccca10b926d4b972c75da2f311e691fdb1b08c0bdee05,T-R,1,0,0,1,6.76,128072
+gpgpu-sim_ispass2009/STO/md5_overlap.cu,dcff5701ceb94c02eab326dcdd46d0dc0f025174,0,b133471e114cc0b7e7d5ace37a0fd1952f8df83b19e642b2099ab04cf64270f8,T-R,1,0,1,0,7.22,128464
+gpgpu-sim_ispass2009/STO/sha1.cu,1e63d398b685f4dd9f35966a9167aee03828384e,0,bad6eec65f6cdd0cd18142ac441fe905050f39de608c1402515417759869cf48,T-R,1,0,1,0,7.73,153888
+gpgpu-sim_ispass2009/STO/sha1_overlap.cu,01b1b4ee3c5ff8cc406bd2eb86c125b9b1e38001,0,e9043112b5d50e28c10e26c52de16849d97673297490adf652936eee2bf74e71,T-R,1,0,0,0,7.23,128600

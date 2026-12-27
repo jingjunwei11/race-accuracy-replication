@@ -1,0 +1,5 @@
+source,table,method,unit,N,positive,negative,tp,tn,fp,fn,unknown,reference
+Liew et al. OOPSLA 2024,3,FaialAA-alert,kernel version,12,6,6,6,5,1,0,0,https://doi.org/10.1145/3689797
+Dacík and Vojnar TACAS 2025,1,RacerF,task,1029,235,794,98,674,4,0,253,https://doi.org/10.1007/978-3-031-90660-2_20
+Bund et al. APLAS 2026,5-6,Goblint-verdict,no-data-race,63,36,27,0,27,0,0,36,https://doi.org/10.1007/978-981-92-8387-3_4
+Bund et al. APLAS 2026,5-6,Goblint-reachability,unreach-call,27,11,16,0,16,0,0,11,https://arxiv.org/abs/2609.00246

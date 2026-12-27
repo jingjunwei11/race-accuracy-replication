@@ -1,0 +1,4 @@
+method,scope,n,positive,negative,tp,tn,fp,fn,unresolved_positive,unresolved_negative,unresolved,correct,decisions,accuracy,coverage,decided_accuracy,precision,recall,f1,decided_recall,decided_f1,fpr,negative_hit_rate
+Goblint-alert,no-data-race,63,36,27,36,27,0,0,0,0,0,63,63,100.00,100.00,100.00,100.00,100.00,100.00,100.00,100.00,0.00,100.00
+Goblint-verdict,no-data-race,63,36,27,0,27,0,0,36,0,36,27,27,42.86,42.86,100.00,NA,0.00,0.00,NA,NA,0.00,100.00
+Goblint-reachability,unreach-call,27,11,16,0,16,0,0,11,0,11,16,16,59.26,59.26,100.00,NA,0.00,0.00,NA,NA,0.00,100.00
