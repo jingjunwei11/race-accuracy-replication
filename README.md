@@ -47,29 +47,6 @@ bash run_all.sh
 
 一键命令按论文串行执行。用 `JOBS=5 bash run_all.sh` 复用本次 RacerF 并发数。内存紧张可用 `JOBS=1 MEMORY=4g bash run_all.sh`，任务集合保持不变。已缓存三个镜像时可设 `READY_IMAGES=1` 跳过镜像构建，`PLOT=0` 可跳过绘图安装与出图。
 
-### 单独运行及重新绘图
-
-在仓库根目录先运行 `bash setup.sh`。下列三行各自对应一次完整单篇执行，可按需选用。单篇脚本会写入相应 logs 子目录，建议使用干净工作副本。
-
-```bash
-bash scripts/faial.sh && python3 scripts/faial_data.py && python3 scripts/collect_results.py faial
-SKIP_PREP=1 SKIP_BUILD=1 JOBS=5 bash scripts/racer.sh && python3 scripts/extract.py && python3 scripts/collect_results.py racer
-SKIP_PREP=1 SKIP_BUILD=1 bash scripts/goblint.sh && python3 scripts/gob_data.py && python3 scripts/collect_results.py goblint
-```
-
-`bash run_all.sh --from-logs` 需要本机实际运行产生的三组完整日志。它从原始分析输出提取状态、校验并汇总。公开检出附带精简日志，可直接运行 `--verify`。只想画图时使用以下命令。
-
-```bash
-bash run_all.sh --verify
-python3 -m venv .cache/figenv
-.cache/figenv/bin/python -m pip install -r requirements.txt
-.cache/figenv/bin/python scripts/plot.py
-```
-
-[RacerF 判定分布图](results/figures/decisions.pdf)将有竞争和无竞争的程序分开，按策略对照正确、错误和未决三类判定。柱高表示组内百分比，柱顶数字表示程序数。程序直接读取 [summary.csv](results/summary.csv)，输出黑白矢量 PDF 与 300 dpi PNG。
-
-首次出图自动从 [CTAN](https://ctan.org/pkg/fandol) 获取约 4.7 MiB 的 Fandol 宋体。若需离线绘图，提前将同版本的 FandolSong-Regular.otf 放入项目的 .cache 目录，校验值见 [字体脚本](scripts/chart_font.py)。不需要安装系统字体。仅复算 CSV 时无需字体。
-
 ## 输出和核验
 
 - [configs](configs) 存放输入及标签、原文摘要和程序校验值。首次运行将实际程序与工具下载至忽略目录 `.cache`。
